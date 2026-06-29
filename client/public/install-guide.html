@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Как добавить сайт на главный экран</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f8fb;
+      --card: rgba(255, 255, 255, 0.88);
+      --card-strong: #ffffff;
+      --text: #18212f;
+      --muted: #667085;
+      --line: rgba(40, 56, 84, 0.12);
+      --blue: #2775ff;
+      --blue-soft: #eaf2ff;
+      --green: #20b486;
+      --green-soft: #e8f8f2;
+      --shadow: 0 22px 70px rgba(35, 49, 78, 0.14);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 8% 8%, rgba(39, 117, 255, 0.12), transparent 28rem),
+        radial-gradient(circle at 92% 12%, rgba(32, 180, 134, 0.12), transparent 24rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    .home-install-guide {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: clamp(28px, 5vw, 72px) 0;
+    }
+
+    .guide-header {
+      max-width: 780px;
+      margin-bottom: 26px;
+    }
+
+    .guide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border: 1px solid rgba(39, 117, 255, 0.14);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 30px rgba(39, 117, 255, 0.08);
+    }
+
+    .guide-header h1 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
+
+    .guide-header p {
+      max-width: 680px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: clamp(15px, 2vw, 18px);
+      line-height: 1.7;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .platform-card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(18px, 3vw, 28px);
+      border: 1px solid rgba(40, 56, 84, 0.1);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.78)),
+        var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      transform: translateY(14px);
+      opacity: 0;
+      transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1), opacity 420ms ease, box-shadow 260ms ease;
+    }
+
+    .platform-card.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .platform-card:hover {
+      box-shadow: 0 28px 86px rgba(35, 49, 78, 0.18);
+    }
+
+    .platform-card::before {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 84% 0%, rgba(39, 117, 255, 0.1), transparent 18rem);
+      content: "";
+      pointer-events: none;
+    }
+
+    .platform-card.android::before {
+      background: radial-gradient(circle at 84% 0%, rgba(32, 180, 134, 0.12), transparent 18rem);
+    }
+
+    .platform-head,
+    .steps {
+      position: relative;
+      z-index: 1;
+    }
+
+    .platform-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .platform-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .platform-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border-radius: 16px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .android .platform-icon {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .platform-title h2 {
+      margin: 0;
+      font-size: 25px;
+      letter-spacing: -0.03em;
+    }
+
+    .platform-title span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .step-count {
+      flex: 0 0 auto;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.64);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .steps {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: minmax(150px, 0.9fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid rgba(40, 56, 84, 0.1);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.74);
+      box-shadow: 0 12px 30px rgba(35, 49, 78, 0.07);
+      cursor: pointer;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 220ms ease;
+    }
+
+    .step:hover,
+    .step.is-active {
+      transform: translateY(-2px);
+      border-color: rgba(39, 117, 255, 0.26);
+      box-shadow: 0 18px 42px rgba(39, 117, 255, 0.12);
+    }
+
+    .android .step:hover,
+    .android .step.is-active {
+      border-color: rgba(32, 180, 134, 0.26);
+      box-shadow: 0 18px 42px rgba(32, 180, 134, 0.12);
+    }
+
+    .step-visual {
+      display: grid;
+      min-height: 184px;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 16px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(246, 248, 251, 0.92));
+      border: 1px solid rgba(40, 56, 84, 0.08);
+    }
+
+    .step svg {
+      display: block;
+      width: min(155px, 100%);
+      height: auto;
+      overflow: visible;
+    }
+
+    .step-copy {
+      min-width: 0;
+    }
+
+    .step-copy small {
+      display: inline-grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      margin-bottom: 9px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 850;
+    }
+
+    .android .step-copy small {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .step-copy h3 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .step-copy p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .phone-shell {
+      fill: #111827;
+      filter: drop-shadow(0 10px 18px rgba(24, 33, 47, 0.22));
+    }
+
+    .screen {
+      fill: #ffffff;
+    }
+
+    .screen-soft {
+      fill: #f1f5f9;
+    }
+
+    .accent-blue {
+      fill: var(--blue);
+    }
+
+    .accent-green {
+      fill: var(--green);
+    }
+
+    .line {
+      stroke: #cbd5e1;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .highlight {
+      fill: none;
+      stroke: var(--blue);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 9 7;
+      animation: dash 2.8s linear infinite;
+    }
+
+    .android .highlight {
+      stroke: var(--green);
+    }
+
+    .tap-pulse {
+      transform-origin: center;
+      animation: tapPulse 1.7s ease-in-out infinite;
+    }
+
+    @keyframes dash {
+      to { stroke-dashoffset: -32; }
+    }
+
+    @keyframes tapPulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    @media (max-width: 980px) {
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .home-install-guide {
+        width: min(100% - 20px, 1180px);
+        padding: 28px 0;
+      }
+
+      .platform-card {
+        padding: 16px;
+        border-radius: 24px;
+      }
+
+      .platform-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .step {
+        grid-template-columns: 1fr;
+      }
+
+      .step-visual {
+        min-height: 170px;
+      }
+
+      .step svg {
+        width: min(180px, 100%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="home-install-guide" aria-labelledby="install-guide-title">
+    <header class="guide-header">
+      <span class="guide-kicker">Быстрый доступ</span>
+      <h1 id="install-guide-title">Как добавить сайт на главный экран</h1>
+      <p>Сохраните трекер как приложение: он будет открываться с рабочего стола телефона без поиска в браузере.</p>
+    </header>
+
+    <div class="guide-grid">
+      <article class="platform-card ios">
+        <header class="platform-head">
+          <div class="platform-title">
+            <span class="platform-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="24" height="24">
+                <rect x="8" y="4" width="16" height="24" rx="4" fill="currentColor" opacity=".16"/>
+                <path d="M12 7h8M14 25h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div>
+              <h2>iPhone</h2>
+              <span>Safari на iOS</span>
+            </div>
+          </div>
+          <span class="step-count">5 шагов</span>
+        </header>
+
+        <div class="steps">
+          <section class="step is-active" tabindex="0">
+            <div class="step-visual">
+              <svg viewBox="0 0 180 220" role="img" aria-label="Экран Safari">
+                <rect class="phone-shell" x="48" y="4" width="84" height="176" rx="22"/>
+                <rect class="screen" x="55" y="18" width="70" height="148" rx="13"/>
+                <rect class="screen-soft" x="62" y="29" width="56" height="15" rx="7"/>
+                <path class="line" d="M68 66h44M68 83h36M68 100h44"/>
+                <rect x="62" y="127" width="56" height="25" rx="8" fill="#eaf2ff"/>
+                <path d="M80 139h20" stroke="#2775ff" stroke-width="3" stroke-linecap="round"/>
+                <rect x="62" y="154" width="56" height="8" rx="4" fill="#eef2f7"/>
+              </svg>
+            </div>
+            <div class="step-copy">
+              <small>1</small>
+              <h3>Откройте сайт в Safari</h3>
+              <p>Перейдите на сайт через Safari. Именно Safari добавляет иконку на экран Домой.</p>
+            </div>
+          </section>
+
+          <section class="step" tabindex="0">
+            <div class="step-visual">
+              <svg viewBox="0 0 180 220" role="img" aria-label="Кнопка Поделиться в Safari">
+                <rect class="phone-shell" x="48" y="4" width="84" height="176" rx="22"/>
+                <rect class="screen" x="55" y="18" width="70" height="148" rx="13"/>
+                <rect class="screen-soft" x="62" y="29" width="56" height="15" rx="7"/>
+                <path class="line" d="M68 66h44M68 83h36M68 100h44"/>
+                <rect x="55" y="141" width="70" height="25" rx="9" fill="#f8fafc"/>
+                <path d="M90 157V137M82 145l8-8 8 8M78 157h24" stroke="#2775ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle class="highlight" cx="90" cy="149" r="21"/>
+                <circle class="tap-pulse" cx="115" cy="134" r="8" fill="#2775ff" opacity=".28"/>
+              </svg>
+            </div>
+            <div class="step-copy">
+              <small>2</small>
+              <h3>Нажмите «Поделиться»</h3>
+              <p>В нижней панели Safari нажмите квадрат со стрелкой вверх.</p>
+            </div>
+          </section>
+
+          <section class="step" tabindex="0">
+            <div class="step-visual">
+              <svg viewBox="0 0 180 220" role="img" aria-label="Пункт На экран Домой">
+                <rect class="phone-shell" x="48" y="4" width="84" height="176" rx="22"/>
+                <rect class="screen" x="55" y="18" width="70" height="148" rx="13"/>
+                <rect x="60" y="58" width="60" height="88" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+                <path class="line" d="M72 76h36M72 94h36"/>
+                <rect x="68" y="108" width="44" height="24" rx="8" fill="#eaf2ff"/>
+                <path d="M78 120h24M90 112v16" stroke="#2775ff" stroke-width="3" stroke-linecap="round"/>
+                <rect class="highlight" x="65" y="104" width="50" height="32" rx="10"/>
+              </svg>
+            </div>
+            <div class="step-copy">
+              <small>3</small>
+              <h3>Выберите «На экран Домой»</h3>
+              <p>В меню действий найдите пункт добавления сайта на главный экран.</p>
+            </div>
+          </section>
+
+          <section class="step" tabindex="0">
+            <div class="step-visual">
+              <svg viewBox="0 0 180 220" role="img" aria-label="Подтверждение Добавить">
+                <rect class="phone-shell" x="48" y="4" width="84" height="176" rx="22"/>
+                <rect class="screen" x="55" y="18" width="70" height="148" rx="13"/>
+                <rect x="62" y="42" width="56" height="84" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+                <rect x="78" y="56" width="24" height="24" rx="7" fill="#2775ff"/>
+                <path d="M77 96h26" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                <rect x="72" y="108" width="36" height="14" rx="7" fill="#2775ff"/>
+                <path d="M81 115h18" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                <rect class="highlight" x="69" y="105" width="42" height="20" rx="10"/>
+              </svg>
+            </div>
+            <div class="step-copy">
+              <small>4</small>
+              <h3>Подтвердите «Добавить»</h3>
+              <p>Проверьте название и нажмите кнопку добавления в правом верхнем углу.</p>
+            </div>
+          </section>
+
+          <section class="step" tabindex="0">
+            <div class="step-visual">
+              <svg viewBox="0 0 180 220" role="img" aria-label="Иконка сайта на рабочем столе iPhone">
+                <rect class="phone-shell" x="48" y="4" width="84" height="176" rx="22"/>
+                <rect x="55" y="18" width="70" height="148" rx="13" fill="#f8fafc"/>
+                <g transform="translate(65 36)">
+                  <rect width="17" height="17" rx="5" fill="#dbeafe"/>
+                  <rect x="27" width="17" height="17" rx="5" fill="#e0f2fe"/>
+                  <rect y="29" width="17" height="17" rx="5" fill="#eaf2ff"/>
+                  <rect x="27" y="29" width="17" height="17" rx="5" fill="#2775ff"/>
+                  <path d="M32 38h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                  <rect x="0" y="58" width="17" height="17" rx="5" fill="#e2e8f0"/>
+                  <rect x="27" y="58" width="17" height="17" rx="5" fill="#dbeafe"/>
+                </g>
+                <circle class="highlight" cx="100" cy="73" r="18"/>
+              </svg>
+            </div>
+            <div class="step-copy">
+              <small>5</small>
+              <h3>Готово</h3>
+              <p>Иконка сайта появится на рабочем столе iPhone рядом с приложениями.</p>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <article class="platform-card android">
+        <header class="platform-head">
+          <div class="platform-title">
+            <span class="platform-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="24" height="24">
+                <path d="M10 13h12v10a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3V13Z" fill="currentColor" opacity=".16"/>
+                <path d="M11 12h10M13 9l-2-3M19 9l2-3M13 17v4M19 17v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div>
+              <h2>Android</h2>
+              <span>Google Chrome</span>
+            </div>
+          </div>
+          <span class="step-count">5 шагов</span>
+        </header>
+
+        <div class="steps">
+          <section class="step is-active" tabindex="0">
+            <div class="step-visual">
+              <svg viewBox="0 0 180 220" role="img" aria-label="Экран Google Chrome">
+                <rect class="phone-shell" x="48" y="4" width="84" height="176" rx="22"/>
+                <rect class="screen" x="55" y="18" width="70" height="148" rx="13"/>
+                <rect x="62" y="29" width="56" height="16" rx="8" fill="#e8f8f2"/>
+                <circle cx="72" cy="37" r="5" fill="#20b486"/>
+                <path class="line" d="M68 66h44M68 83h36M68 100h44"/>
+                <rect x="62" y="127" width="56" height="25" rx="8" fill="#e8f8f2"/>
+                <path d="M80 139h20" stroke="#20b486" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="step-copy">
+              <small>1</small>
+              <h3>Откройте сайт в Chrome</h3>
+              <p>Перейдите на сайт через Google Chrome на Android.</p>
+            </div>
+          </section>
+
+          <section class="step" tabindex="0">
+            <div class="step-visual">
+              <svg viewBox="0 0 180 220" role="img" aria-label="Меню Chrome">
+                <rect class="phone-shell" x="48" y="4" width="84" height="176" rx="22"/>
+                <rect class="screen" x="55" y="18" width="70" height="148" rx="13"/>
+                <rect x="62" y="29" width="56" height="16" rx="8" fill="#e8f8f2"/>
+                <circle cx="113" cy="37" r="2" fill="#20b486"/>
+                <circle cx="113" cy="43" r="2" fill="#20b486"/>
+                <circle cx="113" cy="31" r="2" fill="#20b486"/>
+                <path class="line" d="M68 66h44M68 83h36M68 100h44"/>
+                <circle class="highlight" cx="113" cy="37" r="15"/>
+                <circle class="tap-pulse" cx="128" cy="26" r="7" fill="#20b486" opacity=".28"/>
+              </svg>
+            </div>
+            <div class="step-copy">
+              <small>2</small>
+              <h3>Нажмите меню</h3>
+              <p>Откройте меню Chrome через три точки в верхнем правом углу.</p>
+            </div>
+          </section>
+
+          <section class="step" tabindex="0">
+            <div class="step-visual">
+              <svg viewBox="0 0 180 220" role="img" aria-label="Добавить на главный экран">
+                <rect class="phone-shell" x="48" y="4" width="84" height="176" rx="22"/>
+                <rect class="screen" x="55" y="18" width="70" height="148" rx="13"/>
+                <rect x="64" y="44" width="52" height="96" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+                <path class="line" d="M73 62h31M73 79h31"/>
+                <rect x="69" y="94" width="42" height="27" rx="8" fill="#e8f8f2"/>
+                <path d="M79 107h22M90 96v22" stroke="#20b486" stroke-width="3" stroke-linecap="round"/>
+                <rect class="highlight" x="66" y="90" width="48" height="35" rx="10"/>
+              </svg>
+            </div>
+            <div class="step-copy">
+              <small>3</small>
+              <h3>Выберите добавление</h3>
+              <p>Нажмите «Добавить на главный экран» или «Установить приложение».</p>
+            </div>
+          </section>
+
+          <section class="step" tabindex="0">
+            <div class="step-visual">
+              <svg viewBox="0 0 180 220" role="img" aria-label="Подтверждение Android">
+                <rect class="phone-shell" x="48" y="4" width="84" height="176" rx="22"/>
+                <rect class="screen" x="55" y="18" width="70" height="148" rx="13"/>
+                <rect x="62" y="48" width="56" height="78" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+                <rect x="78" y="60" width="24" height="24" rx="7" fill="#20b486"/>
+                <path d="M76 99h28" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                <rect x="72" y="110" width="36" height="14" rx="7" fill="#20b486"/>
+                <path d="M81 117h18" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                <rect class="highlight" x="69" y="107" width="42" height="20" rx="10"/>
+              </svg>
+            </div>
+            <div class="step-copy">
+              <small>4</small>
+              <h3>Подтвердите действие</h3>
+              <p>Chrome покажет окно подтверждения. Нажмите «Добавить» или «Установить».</p>
+            </div>
+          </section>
+
+          <section class="step" tabindex="0">
+            <div class="step-visual">
+              <svg viewBox="0 0 180 220" role="img" aria-label="Иконка сайта на рабочем столе Android">
+                <rect class="phone-shell" x="48" y="4" width="84" height="176" rx="22"/>
+                <rect x="55" y="18" width="70" height="148" rx="13" fill="#f8fafc"/>
+                <g transform="translate(65 36)">
+                  <rect width="18" height="18" rx="6" fill="#dcfce7"/>
+                  <rect x="27" width="18" height="18" rx="6" fill="#e2e8f0"/>
+                  <rect y="30" width="18" height="18" rx="6" fill="#e8f8f2"/>
+                  <rect x="27" y="30" width="18" height="18" rx="6" fill="#20b486"/>
+                  <path d="M32 39h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                  <rect x="0" y="60" width="18" height="18" rx="6" fill="#e2e8f0"/>
+                  <rect x="27" y="60" width="18" height="18" rx="6" fill="#dcfce7"/>
+                </g>
+                <circle class="highlight" cx="101" cy="75" r="19"/>
+              </svg>
+            </div>
+            <div class="step-copy">
+              <small>5</small>
+              <h3>Готово</h3>
+              <p>Иконка сайта появится на главном экране Android вместе с приложениями.</p>
+            </div>
+          </section>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      const cards = document.querySelectorAll(".platform-card");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18 });
+
+      cards.forEach((card) => observer.observe(card));
+
+      document.querySelectorAll(".platform-card").forEach((card) => {
+        const steps = Array.from(card.querySelectorAll(".step"));
+        steps.forEach((step) => {
+          const activate = () => {
+            steps.forEach((item) => item.classList.remove("is-active"));
+            step.classList.add("is-active");
+          };
+          step.addEventListener("click", activate);
+          step.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              activate();
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

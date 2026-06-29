@@ -1,0 +1,260 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(3, 6, 4, 0.78);
+  backdrop-filter: blur(14px);
+  animation: overlay-in 160ms ease;
+}
+
+.habit-modal,
+.delete-modal {
+  position: relative;
+  width: min(500px, 100%);
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: #111713;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.58);
+  animation: modal-in 180ms ease;
+}
+
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.modal-icon,
+.delete-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 22px;
+  place-items: center;
+  border-radius: 16px;
+  background: rgb(var(--accent-rgb) / 0.1);
+  color: var(--green);
+}
+
+.modal-title,
+.delete-modal h2 {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.modal-subtitle,
+.delete-modal p {
+  margin: 14px 0 28px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.modal-field {
+  margin-top: 22px;
+}
+
+.modal-field label {
+  display: block;
+  margin-bottom: 9px;
+  color: #b3beb8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.modal-field input {
+  width: 100%;
+  height: 54px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text);
+  transition: 160ms ease;
+}
+
+.modal-field input:focus {
+  border-color: rgb(var(--accent-rgb) / 0.45);
+  box-shadow: 0 0 0 4px rgb(var(--accent-rgb) / 0.07);
+}
+
+.modal-field input:disabled,
+.native-date-input:disabled {
+  cursor: wait;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.suggestion-item {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.suggestion-item:hover {
+  border-color: var(--border-strong);
+  color: var(--green);
+}
+
+.date-input-wrap {
+  position: relative;
+}
+
+.date-display {
+  display: grid;
+  width: 100%;
+  min-height: 54px;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text);
+}
+
+.date-display svg {
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.date-display span {
+  min-width: 0;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.date-input-wrap .native-date-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 54px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.modal-actions,
+.delete-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.modal-error {
+  margin: 14px 0 -8px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 127, 127, 0.22);
+  border-radius: 13px;
+  background: rgba(255, 127, 127, 0.08);
+  color: #ffb1b1;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.cancel-btn,
+.create-btn,
+.confirm-delete-btn {
+  height: 50px;
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.confirm-logout-btn {
+  height: 50px;
+  flex: 1;
+  border: 1px solid rgb(var(--accent-rgb) / 0.24);
+  border-radius: 15px;
+  background: rgb(var(--accent-rgb) / 0.14);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 180ms ease;
+}
+
+.confirm-logout-btn:hover {
+  transform: translateY(-2px);
+  background: rgb(var(--accent-rgb) / 0.2);
+}
+
+.cancel-btn {
+  background: transparent;
+  color: var(--muted);
+}
+
+.create-btn {
+  border-color: transparent;
+  background: var(--green);
+  color: #06150d;
+}
+
+.create-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.delete-icon {
+  background: rgba(255, 127, 127, 0.1);
+  color: var(--danger);
+}
+
+.confirm-delete-btn {
+  border-color: transparent;
+  background: #e86161;
+  color: white;
+}
+
+@keyframes overlay-in {
+  from { opacity: 0; }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+}
+
+@media (max-width: 540px) {
+  .habit-modal,
+  .delete-modal {
+    padding: 26px 20px;
+    border-radius: 24px;
+  }
+}
